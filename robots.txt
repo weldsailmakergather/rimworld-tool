@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://weldsailmakergather.github.io/rimworld-tool/sitemap.xml

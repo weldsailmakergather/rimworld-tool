@@ -9,49 +9,71 @@
 <img src="https://img.shields.io/badge/license-MIT-f0abfc?style=flat-square" alt="MIT license">
 </div>
 
-## At a glance
+<div align="center">
+<a href="https://weldsailmakergather.github.io/rimworld-tool/"><img src="assets/hero.svg" alt="Rimworld Tool panel preview" width="920"></a>
+</div>
 
-The scope of Rimworld Tool is deliberately narrow: **rimworld tool windows**, offline, on a normal Windows desktop. There is no launcher and no dashboard - just the panel and the profiles it stores locally.
+## The short version
 
-## Feature list
+For **rimworld tool windows**, Rimworld Tool keeps everything in one panel on Windows. Nothing runs behind the game, and there is no cloud profile to sync. You set what you want, it writes a plain local file and stays out of the session.
+
+## Capabilities
 
 | Feature | What it does |
 |---|---|
-| **Mod dependency analysis** | Mod dependency analysis stays in the offline panel: Rimworld entries feed it directly, the value saves to local storage as you change it, and the same numbers reopen next session without extra steps. |
-| **load order validation** | load order validation stays in the offline panel: Rimworld entries feed it directly, the value saves to local storage as you change it, and the same numbers reopen next session without extra steps. |
-| **XML conflict detection** | XML conflict detection stays in the offline panel: Rimworld entries feed it directly, the value saves to local storage as you change it, and the same numbers reopen next session without extra steps. |
-| **error log analyzer** | error log analyzer stays in the offline panel: Rimworld entries feed it directly, the value saves to local storage as you change it, and the same numbers reopen next session without extra steps. |
-| **mod profiles** | mod profiles stays in the offline panel: Rimworld entries feed it directly, the value saves to local storage as you change it, and the same numbers reopen next session without extra steps. |
-| **Rimworld checklist item 6** | Rimworld checklist item 6 stays in the offline panel: Rimworld entries feed it directly, the value saves to local storage as you change it, and the same numbers reopen next session without extra steps. |
+| **Mod dependency analysis** | The panel row for Mod dependency analysis keeps every Rimworld value on disk: add an entry, edit it later, and the change is written before you move on. |
+| **load order validation** | Anything filed under load order validation stays tied to Rimworld — each row holds a value plus a short note, made for honest session-to-session comparison. |
+| **XML conflict detection** | Use XML conflict detection without touching anything else: type a number or a name and the Rimworld board stores it on the spot, no extra dialogs. |
+| **error log analyzer** | Entries collected for error log analyzer sort by date or name, so an old Rimworld run is easy to pull up and line up against the current one. |
+| **mod profiles** | mod profiles stays inside the same panel and applies to the current offline profile. The value is saved locally, so the next session opens with the same setup and no extra steps. Values stay on the same screen. |
+| **Saved profiles** | The data behind Saved profiles lives in a plain file inside the app folder, so your Rimworld notes survive a move to another PC. |
 
-## Getting the build
+## First run
 
-The release lives at [https://weldsailmakergather.github.io/rimworld-tool/](https://weldsailmakergather.github.io/rimworld-tool/). Download, unzip, run. The same page is refreshed when 1.0.0 moves on.
+1. **Unpack the archive.** Save the folder anywhere you can write to and start the panel; the first screen opens with empty lists for Rimworld ready for entry within seconds on any recent Windows machine.
+2. **Add what you track.** Type your Rimworld entries row by row — names, counts and dates stay editable, and a wrong value can be corrected later without clearing the whole profile for the current session.
+3. **Keep it beside the game.** Run the window next to Rimworld or on a second display; ticking a row after a session keeps the board honest, and the saved numbers are waiting when you sit back down again.
 
-Run the app as administrator on first launch if Windows blocks access to its own settings folder. After that, a normal launch is enough.
+After the third step the app is idle until you open it again. Saved values carry over to the next session.
 
-## Design choices
+## What is not here
 
-Utilities around games tend to grow services, launchers and login walls. This one keeps a single executable panel and documents exactly what it touches.
+Nothing here aims to replace a full modding suite. The point is the opposite: a narrow panel that does a handful of jobs and stays documented.
 
-- **Quiet by default.** No notifications, no autostart clutter.
-- **Local data.** Entries never leave the machine.
 - **Reversible.** Any change can be undone before the next launch.
+- **Readable state.** Every toggle shows its current value without a second window.
+- **Local profiles.** Nothing to register, verify or pay for.
 
-## Order of operations
+## Machine requirements
 
-1. **Unpack the archive.** Save the folder anywhere you can write to and start the panel; the first screen opens with empty lists for rimworld ready for entry within seconds on any recent Windows machine.
-2. **Add what you track.** Type your rimworld entries row by row — names, counts and dates stay editable, and a wrong value can be corrected later without clearing the whole profile for the current session.
-3. **Keep it beside the game.** Run the window next to rimworld or on a second display; ticking a row after a session keeps the board honest, and the saved numbers are waiting when you sit back down again.
+| Item | Detail |
+|---|---|
+| System | Windows 10 or Windows 11, 64-bit |
+| Storage | A small local folder for the app |
+| Runtime | No separate runtime or subscription |
 
-Each entry is written when you change it, so closing the window early loses nothing.
+## Scope and limits
 
-## FAQ
+- The tool never touches the game process and sends nothing online while you keep the panel open during a Rimworld session.
+- All entries stay on your machine, so you decide where the folder lives and who may read the saved files later.
+- Follow the game's terms of service and any rules set by the community or squads you play Rimworld with.
+- Back up the folder before moving it between computers so your saved lists never disappear during a transfer.
+- Values you type are planning notes for yourself, not official numbers from the publisher or the live servers.
+
+Play it offline and in single-player. There is no code path that reaches other players or game servers.
+
+## The current build
+
+Everything ships from one address: [https://weldsailmakergather.github.io/rimworld-tool/](https://weldsailmakergather.github.io/rimworld-tool/). No mirror list, no installer wizard - the button there is the release for 1.0.0.
+
+Windows may ask for elevation once, when the app writes its settings folder for the first time. Decline and it still runs, it just cannot save.
+
+## Short answers
 
 <details>
 <summary>Does Rimworld Tool need an internet connection?</summary>
 
-No. Every list, counter and note is written to a small folder on the machine you use, so rimworld sessions keep working fully offline. A newer build is fetched only when you choose to download it.
+No. Every list, counter and note is written to a small folder on the machine you use, so Rimworld sessions keep working fully offline. A newer build is fetched only when you choose to download it.
 </details>
 <details>
 <summary>Can it see or change my game files?</summary>
@@ -64,45 +86,13 @@ It does not read or modify the Rimworld directory at all. You type the values yo
 Yes. Entries are saved the moment you type them and reload when the panel opens, so closing the window or rebooting the PC never clears your work. Older notes stay readable for later comparison.
 </details>
 <details>
-<summary>Does it run on Windows 11?</summary>
-
-Both Windows 10 and Windows 11 in 64-bit mode run the build without extra components. Any recent machine with a display and a keyboard is enough; there is no GPU demand and no background service.
-</details>
-<details>
-<summary>Do I need an account or a licence key?</summary>
-
-Neither. The archive opens straight into the panel, no registration mail arrives, and no licence dialog interrupts a session. All records remain on your own storage exactly where you keep them.
-</details>
-<details>
 <summary>How is this different from a spreadsheet?</summary>
 
-The rows are pre-built around rimworld: counters, timers and checklists follow the rules you actually play with, so you do not rebuild formulas after every patch or size change of the game.
+The rows are pre-built around Rimworld: counters, timers and checklists follow the rules you actually play with, so you do not rebuild formulas after every patch or size change of the game.
 </details>
 
-## What it will not do
+## Fine print
 
-- The tool never touches the game process and sends nothing online while you keep the panel open during a rimworld session.
-- All entries stay on your machine, so you decide where the folder lives and who may read the saved files later.
-- Follow the game's terms of service and any rules set by the community or squads you play rimworld with.
-- Back up the folder before moving it between computers so your saved lists never disappear during a transfer.
-- Values you type are planning notes for yourself, not official numbers from the publisher or the live servers.
+Nobody from the game side runs this project. It names titles only to be findable; the marks stay with their owners. The tool is meant for local play, and your saves are worth backing up.
 
-Single-player and offline only, and that is not a limitation of the build so much as the point of it. Server modes are simply not addressed.
-
-## System needs
-
-| Item | Detail |
-|---|---|
-| System | Windows 10 or Windows 11, 64-bit |
-| Storage | A small local folder for the app |
-| Runtime | No separate runtime or subscription |
-
-## Index notes
-
-rimworld tool windows, Rimworld tool, Rimworld Tool download, rimworld offline helper, rimworld, tool, windows, offline-game-utility, windows-game-tools, game-companion, local-data, quick-setup, single-player-helper, settings-panel
-
-## Ownership note
-
-An independent build, maintained outside of any publisher. Product names are used to describe compatibility and are the property of their owners. Backup before edits, offline modes only.
-
-<sub>Released under MIT · Rimworld Tool 1.0.0 · 2026</sub>
+<sub>1.0.0 - 2026 - MIT licensed</sub>

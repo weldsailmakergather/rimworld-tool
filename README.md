@@ -3,14 +3,14 @@
 <p><strong>Offline toolkit - rimworld tool windows</strong></p>
 <p>Mod dependency analysis, load order validation and XML conflict detection in one offline</p>
 
-<a href="https://weldsailmakergather.github.io/rimworld-tool/#download"><img src="https://img.shields.io/badge/get-the%20build-f0abfc?style=flat-square" alt="Get the build"></a>
-<a href="https://weldsailmakergather.github.io/rimworld-tool/"><img src="https://img.shields.io/badge/landing-page-f0abfc?style=flat-square" alt="Landing page"></a>
-<img src="https://img.shields.io/badge/version-1.0.0-f0abfc?style=flat-square" alt="Version 1.0.0">
-<img src="https://img.shields.io/badge/license-MIT-f0abfc?style=flat-square" alt="MIT license">
+<a href="https://weldsailmakergather.github.io/rimworld-tool/#download"><img src="https://img.shields.io/badge/get-the%20build-2f5d8a?style=flat-square" alt="Get the build"></a>
+<a href="https://weldsailmakergather.github.io/rimworld-tool/"><img src="https://img.shields.io/badge/landing-page-2f5d8a?style=flat-square" alt="Landing page"></a>
+<img src="https://img.shields.io/badge/version-1.0.0-2f5d8a?style=flat-square" alt="Version 1.0.0">
+<img src="https://img.shields.io/badge/license-MIT-2f5d8a?style=flat-square" alt="MIT license">
 </div>
 
 <div align="center">
-<a href="https://weldsailmakergather.github.io/rimworld-tool/"><img src="assets/hero.svg" alt="Rimworld Tool panel preview" width="920"></a>
+<a href="https://weldsailmakergather.github.io/rimworld-tool/"><img src="assets/hero.svg" alt="Rimworld Tool preview banner" width="920"></a>
 </div>
 
 ## The short version
@@ -71,24 +71,24 @@ Windows may ask for elevation once, when the app writes its settings folder for 
 ## Short answers
 
 <details>
-<summary>Does Rimworld Tool need an internet connection?</summary>
+<summary>Which Rimworld version does this work with?</summary>
 
-No. Every list, counter and note is written to a small folder on the machine you use, so Rimworld sessions keep working fully offline. A newer build is fetched only when you choose to download it.
+The panel is not wired into the Rimworld binaries, so it keeps working across patches. If an update renames quests, items or menus, your old rows stay readable and you simply retype the labels that changed — nothing breaks on its own.
 </details>
 <details>
-<summary>Can it see or change my game files?</summary>
+<summary>Will Rimworld online protection notice Rimworld Tool?</summary>
 
-It does not read or modify the Rimworld directory at all. You type the values you care about, and the tool stores them beside itself, so a fresh install of the game stays untouched and safe on disk.
+Only offline play is the idea here. The tool never reads game memory, injects into the process or edits Rimworld files; it writes plain data inside its own folder. Systems like BattlEye, EasyAntiCheat or Vanguard see nothing unusual, and on a single-player machine none of them even runs against it.
 </details>
 <details>
-<summary>Will my data survive a restart?</summary>
+<summary>Where are my entries and backups stored?</summary>
 
-Yes. Entries are saved the moment you type them and reload when the panel opens, so closing the window or rebooting the PC never clears your work. Older notes stay readable for later comparison.
+Everything lives in a data folder next to Rimworld Tool itself, written the moment you type a value. Copy that folder before moving PCs, and after a game update the same files reopen exactly where you left them, with the older entries kept for comparison.
 </details>
 <details>
-<summary>How is this different from a spreadsheet?</summary>
+<summary>Can I export the lists or move them to another PC?</summary>
 
-The rows are pre-built around Rimworld: counters, timers and checklists follow the rules you actually play with, so you do not rebuild formulas after every patch or size change of the game.
+Yes. The saved rows are plain files in the app folder, and the export view writes them out as a readable text list. Move the folder or the export to the new machine, start the panel there, and it picks the data up from the first launch.
 </details>
 
 ## Fine print
